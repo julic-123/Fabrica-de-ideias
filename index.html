@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+
+  <title>pontos de coletas residuais</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    #map {
+      width: 100%;
+      height: 500px; /* ajuste conforme layout */
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <!-- header clonado -->
+  </header>
+
+  <main>
+    <!-- MAPA -->
+    <div id="map"></div>
+  </main>
+
+  <footer>
+    <!-- footer clonado -->
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Coordenadas do endereço
+    const latitude = -8.012916;
+    const longitude = -34.917099;
+
+    // Inicializa o mapa
+    const map = L.map('map').setView([latitude, longitude], 16);
+
+    // Camada OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    // Marcador do endereço
+    L.marker([latitude, longitude])
+      .addTo(map)
+      .bindPopup(`
+        <strong>Rua Mamede Coelho, 53</strong><br>
+        Recife - PE<br>
+        CEP 52140-180
+      `)
+      .openPopup();
+  </script>
+
+</body>
+</html>
